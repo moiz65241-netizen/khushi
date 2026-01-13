@@ -1,0 +1,42 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+export default function ClothingStore() {
+  const products = [
+    { id: 0, name: "Signature Jacket", price: "$129" },
+    { id: 1, name: "Premium T‑Shirt", price: "$39" },
+    { id: 2, name: "Luxury Hoodie", price: "$89" },
+  ];
+
+  return (
+    <div className="min-h-screen bg-neutral-950 text-neutral-100">
+      {/* Hero Section */}
+      <section className="px-8 py-20 text-center">
+        <h1 className="text-5xl md:text-6xl font-extrabold tracking-widest mb-4">KHUSHI</h1>
+        <p className="text-neutral-400 mb-8">International Luxury Streetwear</p>
+        <Button className="rounded-full px-8 py-6 text-base">Shop Collection</Button>
+      </section>
+
+      {/* Products */}
+      <section className="px-8 pb-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {products.map((product) => (
+            <Card key={product.id} className="bg-neutral-900 border-neutral-800 rounded-2xl shadow-lg">
+              <CardContent className="p-6">
+                <div className="h-56 bg-neutral-800 rounded-xl mb-6" />
+                <h2 className="text-xl font-semibold tracking-wide">{product.name}</h2>
+                <p className="text-neutral-400 mb-6">{product.price}</p>
+                <Button className="w-full rounded-full">Add to Cart</Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-neutral-800 py-6 text-center text-neutral-500 text-sm">
+        © {new Date().getFullYear()} KHUSHI. All rights reserved.
+      </footer>
+    </div>
+  );
+}
